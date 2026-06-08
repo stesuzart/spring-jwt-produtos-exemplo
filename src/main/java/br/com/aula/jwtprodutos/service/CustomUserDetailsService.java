@@ -1,0 +1,17 @@
+package br.com.aula.jwtprodutos.service;
+
+import br.com.aula.jwtprodutos.repository.UserRepository;
+import org.springframework.security.core.userdetails.*;
+import org.springframework.stereotype.Service;
+
+/* Serviço usado pelo Spring Security para buscar usuários no banco. */
+@Service
+public class CustomUserDetailsService implements UserDetailsService {
+    private final UserRepository userRepository;
+    public CustomUserDetailsService(UserRepository userRepository) { this.userRepository = userRepository; }
+    @Override
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        return userRepository.findByUsername(username)
+                .orElseThrow(() -> new UsernameNotFoundException("Usuário não encontrado: " + username));
+    }
+}
